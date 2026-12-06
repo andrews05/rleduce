@@ -1,5 +1,11 @@
+# Editor and OS state
 .DS_Store
+.idea/
+.vscode/
+*.swp
 
-# Xcode user data
-*.xcworkspace/
-xcuserdata/
+# Local secrets
+.env
+.envrc
+# direnv
+.direnv/
