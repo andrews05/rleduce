@@ -23,8 +23,10 @@
 #include "libGraphite/rsrc/file.hpp"
 #include "libGraphite/data/reader.hpp"
 #include "libGraphite/rsrc/classic.hpp"
+#include "libGraphite/rsrc/encoded.hpp"
 #include "libGraphite/rsrc/extended.hpp"
 #include "libGraphite/rsrc/rez.hpp"
+#include <iostream>
 
 // MARK: - Construct
 
@@ -87,6 +89,7 @@ auto graphite::rsrc::file::read(const std::string& path) -> void
 	// file. We also need to keep hold of the actual internal data.
 	auto reader = std::make_shared<graphite::data::reader>(path);
 	m_data = reader->get();
+    auto encoded_size = 0;
 
 	// 1. Determine the file format and validity.
     if (reader->read_quad(0, graphite::data::reader::mode::peek) == 1) {
@@ -95,13 +98,24 @@ auto graphite::rsrc::file::read(const std::string& path) -> void
     else if (reader->read_long(0, graphite::data::reader::mode::peek) == 'BRGR') {
         m_format = graphite::rsrc::file::format::rez;
     }
-    else {
+    else if(reader->read_long(0, graphite::data::reader::mode::peek) == 0x00051607) {
+        encoded_size = graphite::rsrc::encoded::validate(reader);
+        m_format = graphite::rsrc::file::format::classic;
+    } else {
 		m_format = graphite::rsrc::file::format::classic;
 	}
 
 	// 2. Launch the appropriate parser for the current format of the file.
 	switch (m_format) {
 		case graphite::rsrc::file::format::classic: {
+            if (encoded_size) {
+                auto data = std::make_shared<std::vector<char>>(encoded_size+1);
+                *data = reader->read_bytes(encoded_size);
+                m_data = std::make_shared<graphite::data::data>(data, encoded_size);
+                auto reader = std::make_shared<graphite::data::reader>(m_data, 0);
+                m_types = graphite::rsrc::classic::parse(reader);
+                break;
+            }
 			m_types = graphite::rsrc::classic::parse(reader);
 			break;
 		}
@@ -156,7 +170,7 @@ auto graphite::rsrc::file::write(const std::string& path, enum graphite::rsrc::f
 			break;
 		}
 	}
-	
+
 }
 
 // MARK: - Resource Managemnet

@@ -14,6 +14,7 @@ _deps
 CMakeUserPresets.json
 
 # Final file
+libGraphite.a
 rleduce
 
 # Editor and OS state

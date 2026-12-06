@@ -116,7 +116,7 @@ int64_t processRle(std::shared_ptr<rsrc::resource> resource) {
     reader.move(4);
     auto frames = reader.read_short();
     reader.move(6);
-    
+
     rleop opcode;
     int32_t op;
     int32_t count;
@@ -154,7 +154,7 @@ int64_t processRle(std::shared_ptr<rsrc::resource> resource) {
             }
         }
     }
-    
+
     auto writer = data::writer();
     writer.write_short(width);
     auto newHeight = height - (trim * 2);
@@ -188,7 +188,7 @@ int64_t processRle(std::shared_ptr<rsrc::resource> resource) {
             }
         }
     }
-    
+
     auto size = resource->data()->size();
     auto data = writer.data();
     auto diff = size - data->size();
@@ -508,7 +508,7 @@ bool processFile(std::filesystem::path path, std::filesystem::path outpath) {
         std::cerr << filename << ": " << e.what() << std::endl;
         return false;
     }
-    
+
     std::cout << "Processing " << filename << "..." << std::endl;
     // Don't rewrite file if nothing changed and outpath not provided
     bool writeFile = !outpath.empty();
@@ -535,7 +535,7 @@ bool processFile(std::filesystem::path path, std::filesystem::path outpath) {
         std::cout << "No changes written." << std::endl;
         return false;
     }
-    
+
     auto format = options.forceFormat ? options.format : file.current_format();
     if (outpath.empty()) {
         outpath = path;
