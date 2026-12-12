@@ -3,3 +3,9 @@
 # Xcode user data
 *.xcworkspace/
 xcuserdata/
+
+# Cmake files
+CMakeCache.txt
+CMakeFiles
+Makefile
+cmake_install.cmake

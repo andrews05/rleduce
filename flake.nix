@@ -28,14 +28,10 @@
               nativeBuildInputs = [
                 cmake
                 git
-                hk
                 nil
                 nixfmt
-                yamlfmt
               ];
-              buildInputs = [
-                openssl
-              ];
+              buildInputs = [];
             };
         }
       );
