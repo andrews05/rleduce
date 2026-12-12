@@ -1,3 +1,4 @@
 [submodule "Graphite"]
 	path = Graphite
-	url = https://github.com/TheDiamondProject/Graphite
+	url = https://github.com/ev-community/Graphite.git
+	branch = fix/build
