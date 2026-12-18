@@ -13,3 +13,8 @@ add_executable(rleduce src/main.cpp)
 target_link_libraries(rleduce Graphite)
 
 target_include_directories(rleduce PUBLIC Graphite)
+
+set_property(TARGET ${PROJECT_NAME}
+  PROPERTY
+    CXX_STANDARD 17
+)
