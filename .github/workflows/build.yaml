@@ -19,10 +19,30 @@ jobs:
           submodules: 'true'
       - name: build
         run: |
-          cmake -B . .
-          make -j"$(sysctl -n hw.logicalcpu)"
+          cmake -H. -Bbuild
+          cmake --build build -- -j4
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ${{ matrix.os }}
-          path: rleduce
+          path: build/rleduce
+          if-no-files-found: error
+  windows-build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: 'true'
+      - uses: TheMrMilchmann/setup-msvc-dev@b01428496a7be6ea8716337c299ffccc9fadc0c8 # v4.1.1
+        with:
+          arch: x64
+      - name: build
+        shell: bash
+        run: |
+          mkdir -p build
+          cmake -S . -B build -G Ninja
+          cmake --build build -- -j4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: windows-latest
+          path: build/rleduce.exe
           if-no-files-found: error

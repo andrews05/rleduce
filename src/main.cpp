@@ -28,7 +28,7 @@ static struct options {
 } options;
 
 enum rleop: uint8_t {
-    eof = 0x00,
+    end_of_file = 0x00,
     line_start = 0x01,
     pixel_data = 0x02,
     transparent_run = 0x03,
