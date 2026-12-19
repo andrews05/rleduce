@@ -1,4 +1,4 @@
 [submodule "Graphite"]
 	path = Graphite
 	url = https://github.com/ev-community/Graphite.git
-	branch = master
+	branch = fix/wrongHeaderNames
